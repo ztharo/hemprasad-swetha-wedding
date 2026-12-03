@@ -36,7 +36,7 @@ The site contains a fallback to the existing `pillar-hall-clean.webp` if a hero 
 
 ## Optional background music
 
-The veena toggle is off by default and starts only after a guest taps it. It streams the instrumental track “Pranatarthi Haram” by Veena Raja Rao and Veena Gopala Rao from Free Music Archive. The track is listed there as Public Domain, and the Wikimedia Commons copy is marked CC0. It is streamed only after a guest chooses to play it; it is not downloaded with the page.
+The veena instrumental “Pranatarthi Haram” by Veena Raja Rao and Veena Gopala Rao starts automatically at low volume when the guest taps “Open the Invitation” (or “Skip Intro”). This first tap is required because browsers block most audible autoplay before user interaction. The header music control lets the guest pause or resume it. The track is streamed, not included in the page download. Free Music Archive lists the recording as Public Domain; the Wikimedia Commons copy is marked CC0.
 
 - Track page: https://freemusicarchive.org/index.php/music/Veena_Raja_Rao_and_Veena_Gopala_Rao/PraNatArthi_haram/Pranatarthi_Haram/
 - Commons file and CC0 record: https://commons.wikimedia.org/wiki/File:Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg
