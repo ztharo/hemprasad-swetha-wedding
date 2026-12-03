@@ -34,12 +34,14 @@ Create an `assets` folder at the repository root and add these three WebP files:
 
 The site contains a fallback to the existing `pillar-hall-clean.webp` if a hero crop has not yet been uploaded. The background files are optimized crops of the neutral, no-people mandapam artwork already supplied with the original design materials; the maroon overlay, garland/toran, petals and lamp glow are layered in CSS. The four couple photographs remain in the repository root and are used in the personal gallery.
 
-## Background music — selected YouTube Short
+## Background music
 
-The top **LISTEN** link opens the couple-selected Short, “Kalyana Then Nila Flute Ringtone ✨ | Peaceful Melody …” by @Sleeep_Studio, in a new YouTube tab:
-- Original: https://youtube.com/shorts/YbJPEln-FtA
-- The site does not embed or hide a YouTube player, and it does not extract or host the copyrighted audio/video. This avoids a floating YouTube video panel on the invitation.
-- Because the audio remains on YouTube, it does not play as background music within the static invitation page. For true audio-only background playback, use an audio file that the couple is licensed or authorized to host and stream.
+The invitation uses the MP3 file stored in the repository root:
+- File: `🎶 Kalyana Then Nila Flute Ringtone ✨  Peaceful Melody 💫 #shorts #viralshorts - Sleep Studio.mp3`
+- It starts at a gentle volume when a guest taps **Open the Invitation** or **Skip Intro**.
+- The top navigation **MUSIC** button pauses and resumes playback.
+- The audio is not autoplayed before a visitor gesture. It remains local to the GitHub Pages site and loops while the page is open.
+- Only upload and publicly serve this recording if you have the necessary permission or licence from the relevant music rights holders.
 ## Configure the family WhatsApp number
 
 Open `script.js` and find:
