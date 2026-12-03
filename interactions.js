@@ -11,100 +11,10 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  // Kalyana Then Nila flute ringtone, played through the original YouTube Short.
-  // YouTube's player stays visible and retains its own controls/attribution.
-  const musicButton = document.getElementById("music-toggle");
-  const musicDock = document.getElementById("youtube-music-dock");
-  const musicFrameHost = document.getElementById("youtube-player-frame");
-  const closeMusicButton = document.getElementById("close-youtube-music");
-  const musicNote = document.getElementById("youtube-music-note");
-  const youtubeVideoId = "YbJPEln-FtA";
-  let youtubeFrame = null;
-  let isYoutubePlaying = false;
-
-  function updateMusicButton(playing) {
-    isYoutubePlaying = playing;
-    if (!musicButton) return;
-    musicButton.setAttribute("aria-pressed",String(playing));
-    musicButton.setAttribute("aria-label",playing
-      ? "Pause Kalyana Then Nila flute music"
-      : "Play Kalyana Then Nila flute music");
-    const label = musicButton.querySelector("span");
-    if (label) label.textContent = playing ? "MUSIC ON" : "MUSIC";
-  }
-
-  function sendYoutubeCommand(command) {
-    if (!youtubeFrame?.contentWindow) return;
-    youtubeFrame.contentWindow.postMessage(JSON.stringify({
-      event:"command",func:command,args:[]
-    }),"https://www.youtube-nocookie.com");
-  }
-
-  function createYoutubePlayer() {
-    if (youtubeFrame || !musicFrameHost) return;
-    musicFrameHost.innerHTML = "";
-    const iframe = document.createElement("iframe");
-    iframe.title = "Kalyana Then Nila Flute Ringtone by Sleeep Studio";
-    iframe.width = "280";
-    iframe.height = "200";
-    iframe.loading = "eager";
-    iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.src = "https://www.youtube-nocookie.com/embed/" + youtubeVideoId
-      + "?autoplay=1&controls=1&playsinline=1&rel=0&loop=1&playlist=" + youtubeVideoId
-      + "&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
-    iframe.addEventListener("load",() => {
-      // Autoplay is requested by the iframe as a result of the guest's button tap.
-      // Send play as a second attempt once the YouTube player has loaded.
-      window.setTimeout(() => sendYoutubeCommand("playVideo"),450);
-    },{once:true});
-    musicFrameHost.appendChild(iframe);
-    youtubeFrame = iframe;
-  }
-
-  function startWeddingMusicFromGuestGesture() {
-    if (!musicDock) return;
-    musicDock.hidden = false;
-    createYoutubePlayer();
-    sendYoutubeCommand("playVideo");
-    updateMusicButton(true);
-    if (musicNote) musicNote.textContent =
-      "Kalyana Then Nila · Flute Ringtone. If playback does not start, press Play in the YouTube player.";
-  }
-
-  function pauseWeddingMusic() {
-    sendYoutubeCommand("pauseVideo");
-    updateMusicButton(false);
-    if (musicNote) musicNote.textContent = "Music paused. Press the music button to resume.";
-  }
-
-  openButton.addEventListener("click",() => {
-    startWeddingMusicFromGuestGesture();
-    closeIntro();
-  });
-  skipButton.addEventListener("click",() => {
-    startWeddingMusicFromGuestGesture();
-    closeIntro();
-  });
-
-  musicButton?.addEventListener("click",() => {
-    if (isYoutubePlaying) pauseWeddingMusic();
-    else startWeddingMusicFromGuestGesture();
-  });
-
-  closeMusicButton?.addEventListener("click",() => {
-    pauseWeddingMusic();
-    if (musicDock) musicDock.hidden = true;
-    if (youtubeFrame) {
-      youtubeFrame.src = "about:blank";
-      youtubeFrame.remove();
-      youtubeFrame = null;
-    }
-    if (musicFrameHost) {
-      musicFrameHost.innerHTML = '<a class="youtube-open-fallback" href="https://youtube.com/shorts/YbJPEln-FtA" target="_blank" rel="noopener">Open the original flute track on YouTube ↗</a>';
-    }
-  });
+  // Movie/flute audio is opened on the original YouTube page, never embedded as a floating player.
+  // No hidden YouTube player or background audio extraction is used.
+  openButton.addEventListener("click",closeIntro);
+  skipButton.addEventListener("click",closeIntro);
 
   const events = [
     {title:"Engagement",date:"13 DECEMBER 2026",time:"6:30 PM",start:"20261213T183000",description:"A joyful promise and the beginning of our celebrations."},
