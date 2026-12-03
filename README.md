@@ -38,7 +38,7 @@ The site contains a fallback to the existing `pillar-hall-clean.webp` if a hero 
 
 The invitation uses the MP3 file stored at `audio/wedding-song.mp3`:
 - File: `audio/wedding-song.mp3` (a clean path pointing to the uploaded MP3 blob)
-- It starts at a gentle volume when a guest taps **Open the Invitation** or **Skip Intro**.
+- The page attempts to start the music automatically at a gentle volume. Browsers that block audible autoplay start it when a guest taps **Open the Invitation** or **Skip Intro**.
 - The top navigation **MUSIC** button pauses and resumes playback.
 - The audio is not autoplayed before a visitor gesture. It remains local to the GitHub Pages site and loops while the page is open.
 - Only upload and publicly serve this recording if you have the necessary permission or licence from the relevant music rights holders.
