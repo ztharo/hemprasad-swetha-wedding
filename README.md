@@ -36,12 +36,10 @@ The site contains a fallback to the existing `pillar-hall-clean.webp` if a hero 
 
 ## Background music — selected YouTube Short
 
-The selected audio is the YouTube Short “Kalyana Then Nila Flute Ringtone ✨ | Peaceful Melody …” by @Sleeep_Studio, provided by the couple:
+The top **LISTEN** link opens the couple-selected Short, “Kalyana Then Nila Flute Ringtone ✨ | Peaceful Melody …” by @Sleeep_Studio, in a new YouTube tab:
 - Original: https://youtube.com/shorts/YbJPEln-FtA
-- The site uses the official YouTube embedded player in Privacy Enhanced Mode (youtube-nocookie.com). It does not download, extract, or host the copyrighted audio/video on GitHub.
-- The player is created when the guest taps Open the Invitation (or Skip Intro) and requests autoplay at that moment. Browser settings or the YouTube video's embedding settings may still block autoplay or embedding; guests can press Play in the visible YouTube controls or open the original Short.
-- The header MUSIC control pauses/resumes the track. Closing the mini-player stops playback.
-- The actual license/rights for the Short's audio are controlled by its uploader and YouTube; embedding it is not a transfer of music rights.
+- The site does not embed or hide a YouTube player, and it does not extract or host the copyrighted audio/video. This avoids a floating YouTube video panel on the invitation.
+- Because the audio remains on YouTube, it does not play as background music within the static invitation page. For true audio-only background playback, use an audio file that the couple is licensed or authorized to host and stream.
 ## Configure the family WhatsApp number
 
 Open `script.js` and find:
