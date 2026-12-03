@@ -11,21 +11,29 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  // Local MP3 background music. The clean, ASCII path avoids special-character URL issues.
+  // Wedding background music: try autoplay when permitted; otherwise start on first guest tap.
   const music = document.getElementById("wedding-music");
   const musicButton = document.getElementById("music-toggle");
   const heroEnterButton = document.querySelector('.hero-content a[href="#invitation"]');
+  let musicManuallyStopped = false;
+
   function reflectMusicState(playing) {
     if (!musicButton) return;
     musicButton.setAttribute("aria-pressed",String(playing));
     musicButton.setAttribute("aria-label",playing
-      ? "Pause Kalyana Then Nila flute music"
-      : "Play Kalyana Then Nila flute music");
+      ? "Turn wedding music off"
+      : "Turn wedding music on");
+    musicButton.title = playing
+      ? "Kalyana Then Nila — Music is on. Click to turn off."
+      : "Kalyana Then Nila — Music is off. Click to turn on.";
     const label = musicButton.querySelector("span");
-    if (label) label.textContent = playing ? "MUSIC ON" : "MUSIC";
+    if (label) label.textContent = playing ? "MUSIC ON" : "MUSIC OFF";
+    musicButton.classList.toggle("is-playing",playing);
   }
+
   async function startWeddingMusic() {
     if (!music) return false;
+    musicManuallyStopped = false;
     music.volume = 0.24;
     try {
       await music.play();
@@ -33,42 +41,53 @@
       return true;
     } catch (error) {
       reflectMusicState(false);
-      const label = musicButton?.querySelector("span");
-      if (label) label.textContent = "TAP MUSIC";
-      console.warn("Wedding music needs a manual play tap:",error.name,error.message);
+      console.info("Browser requires a visitor tap before playing wedding music.",error.name);
       return false;
     }
   }
+
   function pauseWeddingMusic() {
     if (!music) return;
+    musicManuallyStopped = true;
     music.pause();
     reflectMusicState(false);
   }
-  // Load the MP3 before the visitor taps, so playback can begin quickly after the gesture.
+
   if (music) {
     music.preload = "auto";
-    music.load();
+    music.addEventListener("playing",() => reflectMusicState(true));
+    music.addEventListener("pause",() => reflectMusicState(false));
     music.addEventListener("error",() => {
       reflectMusicState(false);
       const label = musicButton?.querySelector("span");
       if (label) label.textContent = "AUDIO ERROR";
-      console.error("Wedding MP3 failed to load. Check ./audio/wedding-song.mp3",music.error?.code);
+      console.error("Wedding MP3 failed to load from ./audio/wedding-song.mp3",music.error?.code);
     });
-    music.addEventListener("playing",() => reflectMusicState(true));
-    music.addEventListener("pause",() => reflectMusicState(false));
+
+    // Best-effort audible autoplay. Browsers may reject it until the guest interacts.
+    music.autoplay = true;
+    const autoPlayAttempt = music.play();
+    if (autoPlayAttempt && typeof autoPlayAttempt.catch === "function") {
+      autoPlayAttempt.catch(() => reflectMusicState(false));
+    }
   }
-  // Start playback from either the welcome card or the hero's main ENTER button.
+
+  // User gesture on the first invitation screen starts playback when autoplay is blocked.
   openButton?.addEventListener("click",() => {
-    startWeddingMusic();
+    if (music?.paused && !musicManuallyStopped) startWeddingMusic();
     closeIntro();
   });
   skipButton?.addEventListener("click",() => {
-    startWeddingMusic();
+    if (music?.paused && !musicManuallyStopped) startWeddingMusic();
     closeIntro();
   });
+
+  // The hero's primary ENTER button also starts the music if it is still off.
   heroEnterButton?.addEventListener("click",() => {
-    if (music?.paused) startWeddingMusic();
+    if (music?.paused && !musicManuallyStopped) startWeddingMusic();
   });
+
+  // One click toggles OFF; the next click toggles ON.
   musicButton?.addEventListener("click",() => {
     if (music && !music.paused) pauseWeddingMusic();
     else startWeddingMusic();
