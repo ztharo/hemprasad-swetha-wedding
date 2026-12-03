@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17121c" />
-  <meta name="description" content="The wedding invitation of Hemprasad and Swetha — 13 and 14 December 2026, Thiruvanthipuram, Tamil Nadu." />
+  <meta name="description" content="With the blessings of our families, join Hemprasad and Swetha for their engagement, reception and wedding muhurtham on 13–14 December 2026 in Thiruvanthipuram, Tamil Nadu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hemprasad & Swetha — Wedding Invitation" />
+  <meta property="og:description" content="A South Indian wedding celebration on 13–14 December 2026. Join us in Thiruvanthipuram, Tamil Nadu." />
+  <meta property="og:url" content="https://ztharo.github.io/hemprasad-swetha-wedding/" />
+  <meta property="og:image" content="https://ztharo.github.io/hemprasad-swetha-wedding/og-wedding.webp" />
+  <meta property="og:image:alt" content="Hemprasad and Swetha at a traditional carved wooden temple doorway" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hemprasad & Swetha — Wedding Invitation" />
+  <meta name="twitter:description" content="13–14 December 2026 · Thiruvanthipuram, Tamil Nadu" />
+  <meta name="twitter:image" content="https://ztharo.github.io/hemprasad-swetha-wedding/og-wedding.webp" />
   <title>Hemprasad & Swetha | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,8 +25,12 @@
 
   <div class="invitation-intro" id="invitation-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-stars" aria-hidden="true"></div>
+    <div class="mango-toran" aria-hidden="true"><span class="toran-flower"></span><span class="toran-leaf"></span><span class="toran-flower"></span><span class="toran-leaf"></span><span class="toran-flower"></span></div>
+    <div class="petal-layer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="intro-doors" aria-hidden="true"><span></span><span></span></div>
     <div class="intro-kolam" aria-hidden="true"><svg viewBox="0 0 220 220"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="110" cy="110" r="94"/><circle cx="110" cy="110" r="70"/><circle cx="110" cy="110" r="42"/><path d="M110 16 C140 54 166 80 204 110 C166 140 140 166 110 204 C80 166 54 140 16 110 C54 80 80 54 110 16Z M110 16V204 M16 110H204 M44 44L176 176 M176 44L44 176"/></g></svg></div>
     <div class="intro-card">
+      <p class="intro-blessing-tamil"><span>உ</span> பெரியோர்களின் ஆசியுடன்</p>
       <p class="intro-overline">A TRADITIONAL WELCOME</p>
       <div class="intro-seal">H<span>&</span>S</div>
       <p class="intro-tamil">இனிய திருமண அழைப்பிதழ்</p>
@@ -47,16 +61,22 @@
         <a href="#gallery">Gallery</a>
         <a class="nav-rsvp" href="#rsvp">RSVP <span>↗</span></a>
       </nav>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play soft veena music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.8 3-4 3s-4-1.3-4-3 1.8-3 4-3 4 1.3 4 3Zm12-2c0 1.7-1.8 3-4 3s-4-1.3-4-3 1.8-3 4-3 4 1.3 4 3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>VEENA</span>
+      </button>
     </header>
 
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-title">
-        <div class="hero-slideshow" id="hero-slideshow" aria-label="Hemprasad and Swetha photo slideshow">
-          <div class="hero-slide is-active" data-slide="0" style="background-image:url('couple-temple.webp')" role="img" aria-label="Hemprasad and Swetha at a traditional carved wooden temple doorway"></div>
-          <div class="hero-slide" data-slide="1" style="background-image:url('couple-beach.webp')" role="img" aria-label="Hemprasad and Swetha by the ocean"></div>
-          <div class="hero-slide" data-slide="2" style="background-image:url('couple-lantern.webp')" role="img" aria-label="Hemprasad and Swetha together beneath warm decorative lights"></div>
-          <div class="hero-slide" data-slide="3" style="background-image:url('couple-flowers.webp')" role="img" aria-label="Hemprasad and Swetha beneath wedding flowers"></div>
-        </div>
+        <div class="mango-toran hero-toran" aria-hidden="true"><span class="toran-flower"></span><span class="toran-leaf"></span><span class="toran-flower"></span><span class="toran-leaf"></span><span class="toran-flower"></span></div>
+        <div class="petal-layer hero-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="temple-curtains" aria-hidden="true"><span></span><span></span></div>
+        <picture class="hero-background" id="hero-background">
+          <source media="(max-width: 700px)" srcset="assets/mandapam-bg-mobile.webp" />
+          <source media="(min-width: 701px)" srcset="assets/mandapam-bg.webp" />
+          <img src="pillar-hall-clean.webp" alt="A traditional South Indian stone-pillared mandapam lit warmly for a wedding" fetchpriority="high" />
+        </picture>
         <div class="hero-sky-glow"></div>
         <div class="hero-stars" aria-hidden="true"></div>
         <div class="lantern lantern-one" aria-hidden="true"><i></i></div>
@@ -64,63 +84,13 @@
         <div class="lantern lantern-three" aria-hidden="true"><i></i></div>
         <div class="lantern lantern-four" aria-hidden="true"><i></i></div>
         <div class="hero-content">
+          <p class="hero-blessing-tamil"><span>உ</span> பெரியோர்களின் ஆசியுடன்</p>
           <p class="eyebrow"><span></span> WITH THE BLESSINGS OF OUR FAMILIES <span></span></p>
           <p class="tamil-kicker">இனிய திருமண அழைப்பிதழ்</p>
           <h1 id="hero-title">Hemprasad <em>&</em><br class="mobile-break" /> Swetha</h1>
           <p class="hero-subtitle">Two hearts. One sacred beginning.<br class="desktop-only" /> A lifetime of togetherness.</p>
           <div class="hero-date"><span>13</span><b>DECEMBER</b><span>14</span><i>2026</i></div>
           <a class="button button-gold" href="#invitation">ENTER THE INVITATION <span>↓</span></a>
-        </div>
-        <div class="hero-temple" aria-hidden="true">
-          <svg viewBox="0 0 520 650" role="presentation" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="towerGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5d59b"/><stop offset=".48" stop-color="#ae7840"/><stop offset="1" stop-color="#62412f"/></linearGradient>
-              <linearGradient id="towerShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80573f"/><stop offset="1" stop-color="#241b22"/></linearGradient>
-            </defs>
-            <path d="M260 10 L273 40 L247 40Z" fill="#d9ad72"/>
-            <path d="M254 40 H266 V68 H254Z" fill="#b88650"/>
-            <g fill="url(#towerShade)" stroke="#c99b64" stroke-width="3">
-              <path d="M237 68 Q260 48 283 68 L298 112 H222Z"/>
-              <path d="M222 112 H298 L316 166 H204Z"/>
-              <path d="M204 166 H316 L337 223 H183Z"/>
-              <path d="M183 223 H337 L359 285 H161Z"/>
-              <path d="M161 285 H359 L383 351 H137Z"/>
-              <path d="M137 351 H383 L406 424 H114Z"/>
-              <path d="M114 424 H406 L430 506 H90Z"/>
-            </g>
-            <g fill="url(#towerGold)" stroke="#59382b" stroke-width="2">
-              <path d="M260 73 l-17 17 4 17 h26 l4-17Z"/><path d="M260 119 l-21 19 5 22 h32 l5-22Z"/>
-              <path d="M260 175 l-25 21 6 22 h38 l6-22Z"/><path d="M260 234 l-29 24 7 24 h44 l7-24Z"/>
-              <path d="M260 298 l-33 27 8 26 h50 l8-26Z"/><path d="M260 366 l-37 30 9 29 h56 l9-29Z"/>
-              <path d="M260 442 l-41 34 10 29 h62 l10-29Z"/>
-            </g>
-            <g fill="#d9ae75" opacity=".94">
-              <circle cx="260" cy="94" r="5"/><circle cx="260" cy="146" r="6"/><circle cx="260" cy="205" r="7"/><circle cx="260" cy="268" r="8"/><circle cx="260" cy="337" r="9"/><circle cx="260" cy="410" r="10"/>
-              <path d="M225 122 q-18 10 -13 26 q18 2 26-12Z M295 122 q18 10 13 26 q-18 2-26-12Z"/>
-              <path d="M220 184 q-22 12-15 30 q20 2 29-14Z M300 184 q22 12 15 30 q-20 2-29-14Z"/>
-              <path d="M215 250 q-24 12-16 34 q21 2 31-16Z M305 250 q24 12 16 34 q-21 2-31-16Z"/>
-              <path d="M208 320 q-26 14-17 37 q23 2 34-18Z M312 320 q26 14 17 37 q-23 2-34-18Z"/>
-              <path d="M199 398 q-29 14-18 40 q24 2 37-19Z M321 398 q29 14 18 40 q-24 2-37-19Z"/>
-            </g>
-            <path d="M66 510 H454 L490 650 H30Z" fill="#1e1820" stroke="#ae8052" stroke-width="4"/>
-            <path d="M104 535 H416 L438 650 H82Z" fill="#36232a" stroke="#d0a16b" stroke-width="3"/>
-            <path d="M190 650 V574 Q260 510 330 574 V650Z" fill="#160f18" stroke="#d1a56f" stroke-width="4"/>
-            <path d="M208 650 V585 Q260 535 312 585 V650Z" fill="#0d0a11"/>
-            <g fill="#c99d68"><circle cx="116" cy="558" r="7"/><circle cx="404" cy="558" r="7"/><circle cx="150" cy="606" r="6"/><circle cx="370" cy="606" r="6"/></g>
-            <path d="M0 650 H520" stroke="#d2a36f" stroke-width="5"/>
-          </svg>
-        </div>
-        <div class="hero-slide-controls" aria-label="Photo slideshow controls">
-          <button class="slide-arrow" id="slide-previous" type="button" aria-label="Previous photo">‹</button>
-          <div class="slide-dots">
-            <button class="slide-dot is-active" type="button" data-go-slide="0" aria-label="Show photo 1" aria-current="true"></button>
-            <button class="slide-dot" type="button" data-go-slide="1" aria-label="Show photo 2"></button>
-            <button class="slide-dot" type="button" data-go-slide="2" aria-label="Show photo 3"></button>
-            <button class="slide-dot" type="button" data-go-slide="3" aria-label="Show photo 4"></button>
-          </div>
-          <span class="slide-counter" id="slide-counter">01 / 04</span>
-          <button class="slide-play" id="slide-toggle" type="button" aria-label="Pause slideshow">Ⅱ</button>
-          <button class="slide-arrow" id="slide-next" type="button" aria-label="Next photo">›</button>
         </div>
         <div class="hero-foot"><span>THIRUVANTHIPURAM · TAMIL NADU</span><span class="scroll-cue"><i></i> SCROLL TO BEGIN</span></div>
       </section>
@@ -129,6 +99,7 @@
         <div class="section-ornament">✦</div>
         <p class="eyebrow dark">A NOTE FROM OUR FAMILIES</p>
         <h2>With joy in our hearts,<br /><em>we invite you.</em></h2>
+        <div class="kolam-divider" aria-hidden="true"><svg viewBox="0 0 220 34"><path class="divider-line" d="M4 17H82 M138 17H216"/><path class="divider-lotus" d="M110 4 C100 15 100 19 110 30 C120 19 120 15 110 4Z M110 8 C96 9 91 17 91 17 C98 24 103 25 110 24 M110 8 C124 9 129 17 129 17 C122 24 117 25 110 24 M88 17H132"/></svg></div>
         <div class="ornate-rule"><span>❧</span></div>
         <p class="invitation-copy">As we begin a beautiful new chapter, we would be honoured by your presence and blessings as we celebrate the union of</p>
         <div class="couple-lockup"><span>Hemprasad</span><b>&</b><span>Swetha</span></div>
@@ -153,6 +124,7 @@
         <div class="section-heading light-heading">
           <p class="eyebrow">SAVE THE DATES</p>
           <h2>Three moments.<br /><em>One celebration.</em></h2>
+          <div class="kolam-divider" aria-hidden="true"><svg viewBox="0 0 220 34"><path class="divider-line" d="M4 17H82 M138 17H216"/><path class="divider-lotus" d="M110 4 C100 15 100 19 110 30 C120 19 120 15 110 4Z M110 8 C96 9 91 17 91 17 C98 24 103 25 110 24 M110 8 C124 9 129 17 129 17 C122 24 117 25 110 24 M88 17H132"/></svg></div>
           <p>We would love to have you with us for every part of the celebration.</p>
         </div>
         <div class="event-grid">
@@ -165,7 +137,7 @@
             <div class="event-meta"><span>13 DECEMBER 2026</span><strong>6:30 PM</strong></div>
             <p class="event-hint">TAP TO EXPLORE <span>↗</span></p>
           </article>
-          <article class="event-card event-featured" role="button" tabindex="0" data-event-index="1" aria-haspopup="dialog" aria-label="Open Reception details">
+          <article class="event-card" role="button" tabindex="0" data-event-index="1" aria-haspopup="dialog" aria-label="Open Reception details">
             <div class="event-number">02</div>
             <div class="event-icon">❋</div>
             <p class="event-tamil">வரவேற்பு</p>
@@ -174,7 +146,7 @@
             <div class="event-meta"><span>13 DECEMBER 2026</span><strong>7:30 PM</strong></div>
             <p class="event-hint">TAP TO EXPLORE <span>↗</span></p>
           </article>
-          <article class="event-card" role="button" tabindex="0" data-event-index="2" aria-haspopup="dialog" aria-label="Open Muhurtham details">
+          <article class="event-card event-featured" role="button" tabindex="0" data-event-index="2" aria-haspopup="dialog" aria-label="Open Muhurtham details">
             <div class="event-number">03</div>
             <div class="event-icon">✺</div>
             <p class="event-tamil">திருமணம்</p>
@@ -238,6 +210,7 @@
         <div class="section-heading light-heading">
           <p class="eyebrow">A FEW MOMENTS, A LIFETIME OF MEMORIES</p>
           <h2>Our story,<br /><em>in photographs.</em></h2>
+          <div class="kolam-divider" aria-hidden="true"><svg viewBox="0 0 220 34"><path class="divider-line" d="M4 17H82 M138 17H216"/><path class="divider-lotus" d="M110 4 C100 15 100 19 110 30 C120 19 120 15 110 4Z M110 8 C96 9 91 17 91 17 C98 24 103 25 110 24 M110 8 C124 9 129 17 129 17 C122 24 117 25 110 24 M88 17H132"/></svg></div>
           <p>Four little glimpses of the moments we are grateful to share with you.</p>
         </div>
         <div class="gallery-grid couple-gallery-grid">
@@ -289,6 +262,7 @@
       <section class="blessings-section">
         <div class="blessing-image"></div>
         <div class="blessing-copy">
+          <div class="final-lamp-row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="eyebrow">A FINAL PRAYER</p>
           <h2>May every step<br /><em>be blessed.</em></h2>
           <p>Thank you for being part of our beginning. Your blessings mean the world to us.</p>
@@ -302,9 +276,21 @@
       <p>WITH LOVE, HEMPRASAD & SWETHA</p>
       <span class="footer-date">13 — 14 DECEMBER 2026 · THIRUVANTHIPURAM</span>
       <a href="#top" class="back-top">BACK TO TOP ↑</a>
-      <small>Invitation visuals adapted from the supplied Vikram & Nila wedding showcase reference. See the included README for visual credits.</small>
     </footer>
   </div>
+
+  <nav class="chapter-indicator" id="chapter-indicator" aria-label="Wedding invitation chapters">
+    <a href="#home" class="chapter-dot is-active" data-chapter="home" aria-label="Home"><span>HOME</span></a>
+    <a href="#invitation" class="chapter-dot" data-chapter="invitation" aria-label="Invitation"><span>INVITATION</span></a>
+    <a href="#celebrations" class="chapter-dot" data-chapter="celebrations" aria-label="Schedule"><span>SCHEDULE</span></a>
+    <a href="#venue" class="chapter-dot" data-chapter="venue" aria-label="Venue"><span>VENUE</span></a>
+    <a href="#gallery" class="chapter-dot" data-chapter="gallery" aria-label="Gallery"><span>GALLERY</span></a>
+    <a href="#rsvp" class="chapter-dot" data-chapter="rsvp" aria-label="RSVP"><span>RSVP</span></a>
+  </nav>
+
+  <audio id="wedding-music" preload="none" loop>
+    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/WFMU/Veena_Raja_Rao_and_Veena_Gopala_Rao/PraNatArthi_haram/Veena_Raja_Rao_and_Veena_Gopala_Rao_-_01_-_Pranatarthi_Haram.mp3" type="audio/mpeg" />
+  </audio>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" aria-hidden="true">
     <button class="lightbox-close" aria-label="Close image">×</button>
@@ -326,6 +312,8 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="script.js"></script>
   <script src="interactions.js"></script>
 </body>
