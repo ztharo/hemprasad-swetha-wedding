@@ -12,6 +12,24 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <div class="invitation-intro" id="invitation-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-kolam" aria-hidden="true"><svg viewBox="0 0 220 220"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="110" cy="110" r="94"/><circle cx="110" cy="110" r="70"/><circle cx="110" cy="110" r="42"/><path d="M110 16 C140 54 166 80 204 110 C166 140 140 166 110 204 C80 166 54 140 16 110 C54 80 80 54 110 16Z M110 16V204 M16 110H204 M44 44L176 176 M176 44L44 176"/></g></svg></div>
+    <div class="intro-card">
+      <p class="intro-overline">A TRADITIONAL WELCOME</p>
+      <div class="intro-seal">H<span>&</span>S</div>
+      <p class="intro-tamil">இனிய திருமண அழைப்பிதழ்</p>
+      <h1 id="intro-title">You are<br/><em>invited.</em></h1>
+      <p class="intro-couple">Hemprasad <span>&</span> Swetha</p>
+      <div class="intro-divider">✦</div>
+      <p class="intro-date">13 & 14 DECEMBER 2026</p>
+      <button class="intro-open" id="open-invitation" type="button">OPEN THE INVITATION <span>↗</span></button>
+    </div>
+    <button class="intro-skip" id="skip-intro" type="button">SKIP INTRO</button>
+    <p class="intro-foot">THIRUVANTHIPURAM · TAMIL NADU</p>
+  </div>
+
   <a class="skip-link" href="#main">Skip to invitation</a>
   <div class="site-shell">
     <header class="site-header" id="top">
@@ -120,29 +138,32 @@
           <p>We would love to have you with us for every part of the celebration.</p>
         </div>
         <div class="event-grid">
-          <article class="event-card">
+          <article class="event-card" role="button" tabindex="0" data-event-index="0" aria-haspopup="dialog" aria-label="Open Engagement details">
             <div class="event-number">01</div>
             <div class="event-icon">✧</div>
             <p class="event-tamil">நிச்சயதார்த்தம்</p>
             <h3>Engagement</h3>
             <p class="event-description">A joyful promise and the beginning of our celebrations.</p>
             <div class="event-meta"><span>13 DECEMBER 2026</span><strong>6:30 PM</strong></div>
+            <p class="event-hint">TAP TO EXPLORE <span>↗</span></p>
           </article>
-          <article class="event-card event-featured">
+          <article class="event-card event-featured" role="button" tabindex="0" data-event-index="1" aria-haspopup="dialog" aria-label="Open Reception details">
             <div class="event-number">02</div>
             <div class="event-icon">❋</div>
             <p class="event-tamil">வரவேற்பு</p>
             <h3>Reception</h3>
             <p class="event-description">An evening of warmth, laughter and togetherness.</p>
             <div class="event-meta"><span>13 DECEMBER 2026</span><strong>7:30 PM</strong></div>
+            <p class="event-hint">TAP TO EXPLORE <span>↗</span></p>
           </article>
-          <article class="event-card">
+          <article class="event-card" role="button" tabindex="0" data-event-index="2" aria-haspopup="dialog" aria-label="Open Muhurtham details">
             <div class="event-number">03</div>
             <div class="event-icon">✺</div>
             <p class="event-tamil">திருமணம்</p>
             <h3>Muhurtham</h3>
             <p class="event-description">The sacred moment when we begin our life together.</p>
             <div class="event-meta"><span>14 DECEMBER 2026</span><strong>6:00 AM</strong></div>
+            <p class="event-hint">TAP TO EXPLORE <span>↗</span></p>
           </article>
         </div>
         <div class="calendar-row"><span>KEEP THE MOMENTS CLOSE</span><button class="button button-outline" id="calendar-download">ADD ALL EVENTS TO CALENDAR <span>↓</span></button></div>
@@ -271,6 +292,23 @@
     <button class="lightbox-close" aria-label="Close image">×</button>
     <img src="" alt="" />
   </div>
+
+  <button class="floating-share" id="share-invitation" type="button" aria-label="Share this wedding invitation"><span class="share-symbol">↗</span><span>SHARE INVITATION</span></button>
+  <div class="event-modal" id="event-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="event-modal-title">
+    <div class="event-modal-card">
+      <button class="event-modal-close" id="close-event-modal" type="button" aria-label="Close event details">×</button>
+      <p class="eyebrow dark">CELEBRATE WITH US</p><div class="event-modal-flower">✧</div>
+      <p class="event-modal-date" id="event-modal-date"></p>
+      <h2 id="event-modal-title"></h2><p class="event-modal-description" id="event-modal-description"></p>
+      <div class="event-modal-venue">Anandha SengamalaThayar Thirumana Mandapam<br/>Thiruvanthipuram, Tamil Nadu</div>
+      <div class="event-modal-actions">
+        <button class="button button-dark" id="event-add-calendar" type="button">ADD THIS EVENT <span>↓</span></button>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Anandha%20SengamalaThayar%20Thirumana%20Mandapam%2C%20Thiruvanthipuram%2C%20Tamil%20Nadu%2C%20India" target="_blank" rel="noopener">GET DIRECTIONS ↗</a>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
+  <script src="interactions.js"></script>
 </body>
 </html>
