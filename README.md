@@ -1,45 +1,87 @@
-# Hemprasad & Swetha — Wedding Invitation Website
+# Hemprasad & Swetha — Premium Wedding Invitation
 
-A responsive, mobile-first static wedding invitation inspired by the supplied `vikram-nila-wedding-showcase` design brief and screenshots.
+A premium, mobile-first static wedding invitation for Hemprasad and Swetha. Hosted on GitHub Pages with no build step, backend, or package installation.
+
+## Event details (preserved)
+
+- Engagement: 13 December 2026, 6:30 PM
+- Reception: 13 December 2026, 7:30 PM
+- Wedding Muhurtham: 14 December 2026, 6:00 AM IST
+- Venue: Anandha SengamalaThayar Thirumana Mandapam, Thiruvanthipuram, Tamil Nadu, India
+
+## Premium design update
+
+The visual system uses temple maroon (#5B0E1D), antique gold (#C9A24B), jasmine ivory (#FBF5E9), and restrained marigold and banana-leaf accents. It adds a translucent glass header and hero panel, Tamil blessing, CSS toran, drifting petals, arched couple-photo gallery, chapter indicator, animated kolam dividers, and calm scroll reveals.
+
+Motion uses GSAP 3.12.5 and ScrollTrigger from cdnjs. If the CDN is unavailable, the page falls back to native scroll and IntersectionObserver fades. Visitors with `prefers-reduced-motion` do not receive parallax or large transitions.
+
+## Files in the site root
+
+- `index.html` — page content, social preview metadata, image references, event content, map link, RSVP markup
+- `styles.css` — maroon/gold/ivory theme, glass layers, toran, mobile styles, arches and motion styling
+- `script.js` — countdown, calendar download, venue address copy and RSVP message generation
+- `interactions.js` — intro doors, event detail dialogs, music toggle, GSAP/ScrollTrigger sequences and chapter indicator
+
+## Additional images to upload
+
+Create an `assets` folder at the repository root and add these three WebP files:
+
+| Exact path | Purpose |
+|---|---|
+| `assets/mandapam-bg.webp` | 1920 × 1080 desktop mandapam background (about 57 KB) |
+| `assets/mandapam-bg-mobile.webp` | 900 × 1200 portrait crop for phones (about 24 KB) |
+| `assets/og-wedding.webp` | 1200 × 630 WhatsApp/Open Graph share preview |
+
+The site contains a fallback to the existing `pillar-hall-clean.webp` if a hero crop has not yet been uploaded. The background files are optimized crops of the neutral, no-people mandapam artwork already supplied with the original design materials; the maroon overlay, garland/toran, petals and lamp glow are layered in CSS. The four couple photographs remain in the repository root and are used in the personal gallery.
+
+## Optional background music
+
+The veena toggle is off by default and starts only after a guest taps it. It streams the instrumental track “Pranatarthi Haram” by Veena Raja Rao and Veena Gopala Rao from Free Music Archive. The track is listed there as Public Domain, and the Wikimedia Commons copy is marked CC0. It is streamed only after a guest chooses to play it; it is not downloaded with the page.
+
+- Track page: https://freemusicarchive.org/index.php/music/Veena_Raja_Rao_and_Veena_Gopala_Rao/PraNatArthi_haram/Pranatarthi_Haram/
+- Commons file and CC0 record: https://commons.wikimedia.org/wiki/File:Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg
+
+## Configure the family WhatsApp number
+
+Open `script.js` and find:
+
+```js
+const RSVP_WHATSAPP_NUMBER = "";
+```
+
+Replace the empty string with the family WhatsApp number including country code and digits only, without a plus sign, spaces or hyphens. Example format: `91XXXXXXXXXX`.
+
+Until that value is supplied, RSVP retains the existing WhatsApp chooser behaviour (`wa.me/?text=...`) so the guest can choose the family contact. The static page does not store RSVP replies in a database; the guest must press Send in WhatsApp.
 
 ## Open locally
 
-1. Extract this folder.
-2. Open `index.html` in a modern browser.
-3. For the smoothest experience, serve the folder with a local static server (for example `python -m http.server 8000`) and open `http://localhost:8000`.
+Open `index.html` in a browser, or run a local static server:
 
-No build step or package installation is required.
+```bash
+python -m http.server 8000
+```
 
-## Included interactions
+Then visit http://localhost:8000.
 
-- Responsive navigation and section links
-- Live countdown to the wedding muhurtham (14 December 2026, 6:00 AM IST)
-- Downloadable `.ics` calendar file with the three supplied event start times
-- Google Maps search/directions link for the supplied venue name
-- Copy venue address
-- Gallery lightbox with keyboard and touch support
-- RSVP form that creates a message and opens WhatsApp's share/chat chooser, plus a copy-message fallback
+## Deploy / update on GitHub Pages
 
-## Important RSVP note
+1. Open the repository and choose **Add file → Upload files**.
+2. Upload the changed `index.html`, `styles.css`, `script.js`, `interactions.js`, and the new `assets` folder.
+3. Choose **Commit changes**.
+4. Open **Settings → Pages** and confirm **Deploy from a branch → main → /(root)**.
+5. Open **Actions** and wait for the latest “pages build and deployment” workflow to show a green check.
+6. Open https://ztharo.github.io/hemprasad-swetha-wedding/ and hard-refresh with Ctrl+F5.
 
-This is a static site. It does **not** send replies to a private database or store guest responses on a server. Guests choose the family contact in WhatsApp and send the prefilled message themselves. To collect RSVPs automatically, connect a form backend (for example a hosted form service or your own API) before sharing the invitation publicly.
+## Accessibility and performance
 
-## Update the invitation
+- Responsive layouts include a small-screen layout for 375px widths.
+- Gallery photographs are lazy-loaded; the hero image is eager/high-priority.
+- New WebP hero images are below 100 KB each.
+- Music uses `preload="none"` and plays only after a visitor taps the toggle.
+- Keyboard focus, descriptive alt text, lightbox controls and reduced-motion behaviour are retained.
 
-Edit `index.html` for names, Tamil copy, event details and venue. Edit the `weddingInstant`, calendar events, and `addressText` values in `script.js` when changing the date or location. Theme, spacing, and responsive rules are in `styles.css`.
+## Visual credits
 
-## Deploy on GitHub Pages
+The earlier supplied showcase design assets and their licenses are credited in the original showcase README: painted tower scan (Archéomatique / Sketchfab, CC BY-NC 4.0), Sky Lantern Pack (Bayboose / Sketchfab, CC Attribution), sky photo (Greg Zaal / Poly Haven, CC0), temple pillar scan (Zenodo, CC BY 4.0), Mahabalipuram wall relief (HAREX-STUDIO / Zenodo, CC BY-NC 1.0), Kutthu Vilakku model (nitheeshkumaarmv / Sketchfab, CC BY 4.0), and placeholder wedding photography via Unsplash. The four photographs of Hemprasad and Swetha were supplied for this site by the couple.
 
-1. Create a new branch or repository where you have write access.
-2. Upload the contents of this folder to the repository root (the `index.html` file must be at the root).
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-5. GitHub Pages will display the public site URL after deployment completes.
-
-The connected GitHub app in the earlier conversation was read-only, so this package is provided for upload by an account with repository write permission.
-
-## Design reference and visual credits
-
-The included image assets are web-optimized, cropped versions of neutral scenes from the screenshots in the user-supplied `vikram-nila-wedding-showcase` ZIP. Scenes carrying the original couple names, different venue name, or different event date were excluded. The original reference README credits the painted tower scan (Archéomatique / Sketchfab, CC BY-NC 4.0), Sky Lantern Pack (Bayboose / Sketchfab, CC Attribution), sky photo (Greg Zaal / Poly Haven, CC0), temple pillar scan (Zenodo, CC BY 4.0), Mahabalipuram wall relief (HAREX-STUDIO / Zenodo, CC BY-NC 1.0), Kutthu Vilakku model (nitheeshkumaarmv / Sketchfab, CC BY 4.0), and placeholder wedding photography via Unsplash. See the original showcase README and links for full attribution details. The gallery clearly labels these as design-reference scenes, not personal photos of Hemprasad and Swetha.
-
-The original 3D Next.js / React Three Fiber implementation described in the reference is not present in the supplied ZIP. This deliverable is a lightweight static adaptation, not a recreation of that original 3D engine.
+The new mandapam hero crops are based on the no-people pillar-hall reference image supplied in the original project files and processed to WebP. The OG share graphic uses the couple’s supplied photograph.
