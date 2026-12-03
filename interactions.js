@@ -11,10 +11,10 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  // Local MP3 background music. Playback begins only after the guest's tap,
-  // satisfying browser audio-autoplay rules without a YouTube video or floating player.
+  // Local MP3 background music. The clean, ASCII path avoids special-character URL issues.
   const music = document.getElementById("wedding-music");
   const musicButton = document.getElementById("music-toggle");
+  const heroEnterButton = document.querySelector('.hero-content a[href="#invitation"]');
   function reflectMusicState(playing) {
     if (!musicButton) return;
     musicButton.setAttribute("aria-pressed",String(playing));
@@ -25,16 +25,18 @@
     if (label) label.textContent = playing ? "MUSIC ON" : "MUSIC";
   }
   async function startWeddingMusic() {
-    if (!music) return;
+    if (!music) return false;
     music.volume = 0.24;
     try {
       await music.play();
       reflectMusicState(true);
+      return true;
     } catch (error) {
       reflectMusicState(false);
       const label = musicButton?.querySelector("span");
-      if (label) label.textContent = "MUSIC ERROR";
-      console.error("Wedding music could not be played:",error);
+      if (label) label.textContent = "TAP MUSIC";
+      console.warn("Wedding music needs a manual play tap:",error.name,error.message);
+      return false;
     }
   }
   function pauseWeddingMusic() {
@@ -42,24 +44,34 @@
     music.pause();
     reflectMusicState(false);
   }
-  // The opening and skip buttons are real user gestures, so browsers can permit playback.
-  openButton.addEventListener("click",() => {
+  // Load the MP3 before the visitor taps, so playback can begin quickly after the gesture.
+  if (music) {
+    music.preload = "auto";
+    music.load();
+    music.addEventListener("error",() => {
+      reflectMusicState(false);
+      const label = musicButton?.querySelector("span");
+      if (label) label.textContent = "AUDIO ERROR";
+      console.error("Wedding MP3 failed to load. Check ./audio/wedding-song.mp3",music.error?.code);
+    });
+    music.addEventListener("playing",() => reflectMusicState(true));
+    music.addEventListener("pause",() => reflectMusicState(false));
+  }
+  // Start playback from either the welcome card or the hero's main ENTER button.
+  openButton?.addEventListener("click",() => {
     startWeddingMusic();
     closeIntro();
   });
-  skipButton.addEventListener("click",() => {
+  skipButton?.addEventListener("click",() => {
     startWeddingMusic();
     closeIntro();
+  });
+  heroEnterButton?.addEventListener("click",() => {
+    if (music?.paused) startWeddingMusic();
   });
   musicButton?.addEventListener("click",() => {
     if (music && !music.paused) pauseWeddingMusic();
     else startWeddingMusic();
-  });
-  music?.addEventListener("ended",() => reflectMusicState(false));
-  music?.addEventListener("error",() => {
-    reflectMusicState(false);
-    const label = musicButton?.querySelector("span");
-    if (label) label.textContent = "MUSIC ERROR";
   });
 
   const events = [
