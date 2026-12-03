@@ -11,105 +11,10 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  // Wedding background music with a single explicit desired-state controller.
-  // This prevents an earlier pending play() request from undoing a later pause click.
-  const music = document.getElementById("wedding-music");
-  const musicButton = document.getElementById("music-toggle");
-  const heroEnterButton = document.querySelector('.hero-content a[href="#invitation"]');
-  let musicWantedOn = false;
-  let musicRequestId = 0;
-
-  function reflectMusicState(playing) {
-    if (!musicButton) return;
-    musicButton.setAttribute("aria-pressed",String(playing));
-    musicButton.setAttribute("aria-label",playing
-      ? "Turn wedding music off"
-      : "Turn wedding music on");
-    musicButton.title = playing
-      ? "Kalyana Then Nila — Music is on. Click to turn off."
-      : "Kalyana Then Nila — Music is off. Click to turn on.";
-    const label = musicButton.querySelector("span");
-    if (label) label.textContent = playing ? "MUSIC ON" : "MUSIC OFF";
-    musicButton.classList.toggle("is-playing",playing);
-  }
-
-  async function startWeddingMusic() {
-    if (!music) return false;
-    musicWantedOn = true;
-    const requestId = ++musicRequestId;
-    music.volume = 0.24;
-    music.muted = false;
-
-    try {
-      await music.play();
-      // Ignore stale play requests without interrupting a newer "on" request.
-      if (requestId !== musicRequestId || !musicWantedOn) {
-        if (!musicWantedOn) music.pause();
-        return false;
-      }
-      reflectMusicState(true);
-      return true;
-    } catch (error) {
-      if (requestId === musicRequestId) {
-        musicWantedOn = false;
-        reflectMusicState(false);
-      }
-      console.info("Wedding music needs a guest tap if autoplay is blocked.",error.name);
-      return false;
-    }
-  }
-
-  function pauseWeddingMusic() {
-    if (!music) return;
-    musicWantedOn = false;
-    ++musicRequestId; // invalidate every play() request that is still pending
-    music.pause();
-    reflectMusicState(false);
-  }
-
-  if (music) {
-    music.preload = "auto";
-    music.addEventListener("playing",() => {
-      if (musicWantedOn) reflectMusicState(true);
-      else music.pause();
-    });
-    music.addEventListener("pause",() => {
-      if (music.paused) reflectMusicState(false);
-    });
-    music.addEventListener("error",() => {
-      musicWantedOn = false;
-      ++musicRequestId;
-      reflectMusicState(false);
-      const label = musicButton?.querySelector("span");
-      if (label) label.textContent = "AUDIO ERROR";
-      console.error("Wedding MP3 failed to load from ./audio/wedding-song.mp3",music.error?.code);
-    });
-
-    // Best-effort page-load autoplay. Browsers may reject this until the first tap.
-    startWeddingMusic();
-  }
-
-  // If browser autoplay is blocked, the guest's first invitation tap starts the music.
-  openButton?.addEventListener("click",() => {
-    // Always retry here: this click is a real user gesture, so browsers that
-    // blocked page-load autoplay can allow playback now.
-    startWeddingMusic();
-    closeIntro();
-  });
-  skipButton?.addEventListener("click",() => {
-    // Skipping the intro is also an explicit guest gesture.
-    startWeddingMusic();
-    closeIntro();
-  });
-  heroEnterButton?.addEventListener("click",() => {
-    if (!musicWantedOn) startWeddingMusic();
-  });
-
-  // A true toggle: when playing, one click pauses it; the next click plays it again.
-  musicButton?.addEventListener("click",() => {
-    if (musicWantedOn) pauseWeddingMusic();
-    else startWeddingMusic();
-  });
+  // These controls only close the welcome overlay.
+  // The standalone controller at the end of this file handles all music behavior.
+  openButton?.addEventListener("click", closeIntro);
+  skipButton?.addEventListener("click", closeIntro);
 
   const events = [
     {title:"Engagement",date:"13 DECEMBER 2026",time:"6:30 PM",start:"20261213T183000",description:"A joyful promise and the beginning of our celebrations."},
@@ -339,4 +244,81 @@
   // Keep manual chapter navigation and the active state keyboard-accessible.
   chapterLinks.forEach(link => link.addEventListener("click",() => setActiveChapter(link.dataset.chapter)));
 
+})();
+
+// ===== Wedding music: the only code that controls the audio =====
+(() => {
+  const audio = document.getElementById("wedding-music");
+  const btn = document.getElementById("music-toggle");
+  if (!audio || !btn) return;
+
+  audio.loop = true;
+  audio.muted = false;
+  audio.volume = 0.35;
+
+  let wantOn = true;          // music is ON by default
+  let resumeOnReturn = false;
+
+  function render() {
+    const playing = !audio.paused;
+    btn.textContent = playing ? "MUSIC ON" : "MUSIC OFF";
+    btn.setAttribute("aria-pressed", String(playing));
+    btn.setAttribute("aria-label", playing ? "Turn music off" : "Turn music on");
+  }
+
+  function play() {
+    wantOn = true;
+    const p = audio.play();
+    if (p && p.catch) {
+      p.catch(err => {
+        if (err.name !== "AbortError") console.warn("Music blocked until the guest taps:", err.name);
+        render();
+      });
+    }
+    render();
+  }
+
+  function pause() {
+    wantOn = false;
+    audio.pause();
+    render();
+  }
+
+  // The ONLY click handler on the music button
+  btn.addEventListener("click", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (audio.paused) play(); else pause();
+  });
+
+  // Start on the guest's first tap anywhere (e.g. "Open the Invitation").
+  // Runs in the capture phase, so it starts the music directly inside the tap.
+  const gestureEvents = ["click", "touchend", "keydown"];
+  function onFirstGesture(e) {
+    if (btn.contains(e.target)) return;      // the button handles itself
+    if (wantOn && audio.paused) play();
+  }
+  gestureEvents.forEach(t => document.addEventListener(t, onFirstGesture, true));
+
+  // Once music has really started, stop listening for "first tap"
+  audio.addEventListener("playing", () => {
+    gestureEvents.forEach(t => document.removeEventListener(t, onFirstGesture, true));
+  });
+
+  audio.addEventListener("play", render);
+  audio.addEventListener("pause", render);
+
+  // Pause when the guest switches tabs/apps, resume when they come back
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (!audio.paused) { resumeOnReturn = true; audio.pause(); }
+    } else if (resumeOnReturn && wantOn) {
+      resumeOnReturn = false;
+      audio.play().catch(() => render());
+    }
+  });
+
+  // Try autoplay on load; most browsers block it, then the first tap starts it
+  audio.play().catch(() => render());
+  render();
 })();
