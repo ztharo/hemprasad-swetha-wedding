@@ -11,11 +11,13 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  // Wedding background music: try autoplay when permitted; otherwise start on first guest tap.
+  // Wedding background music with a single explicit desired-state controller.
+  // This prevents an earlier pending play() request from undoing a later pause click.
   const music = document.getElementById("wedding-music");
   const musicButton = document.getElementById("music-toggle");
   const heroEnterButton = document.querySelector('.hero-content a[href="#invitation"]');
-  let musicManuallyStopped = false;
+  let musicWantedOn = false;
+  let musicRequestId = 0;
 
   function reflectMusicState(playing) {
     if (!musicButton) return;
@@ -33,63 +35,75 @@
 
   async function startWeddingMusic() {
     if (!music) return false;
-    musicManuallyStopped = false;
+    musicWantedOn = true;
+    const requestId = ++musicRequestId;
     music.volume = 0.24;
+
     try {
       await music.play();
+      // A pause click may have happened while play() was pending.
+      if (requestId !== musicRequestId || !musicWantedOn) {
+        music.pause();
+        return false;
+      }
       reflectMusicState(true);
       return true;
     } catch (error) {
-      reflectMusicState(false);
-      console.info("Browser requires a visitor tap before playing wedding music.",error.name);
+      if (requestId === musicRequestId) {
+        musicWantedOn = false;
+        reflectMusicState(false);
+      }
+      console.info("Wedding music needs a guest tap if autoplay is blocked.",error.name);
       return false;
     }
   }
 
   function pauseWeddingMusic() {
     if (!music) return;
-    musicManuallyStopped = true;
+    musicWantedOn = false;
+    ++musicRequestId; // invalidate every play() request that is still pending
     music.pause();
     reflectMusicState(false);
   }
 
   if (music) {
     music.preload = "auto";
-    music.addEventListener("playing",() => reflectMusicState(true));
-    music.addEventListener("pause",() => reflectMusicState(false));
+    music.addEventListener("playing",() => {
+      if (musicWantedOn) reflectMusicState(true);
+      else music.pause();
+    });
+    music.addEventListener("pause",() => {
+      if (music.paused) reflectMusicState(false);
+    });
     music.addEventListener("error",() => {
+      musicWantedOn = false;
+      ++musicRequestId;
       reflectMusicState(false);
       const label = musicButton?.querySelector("span");
       if (label) label.textContent = "AUDIO ERROR";
       console.error("Wedding MP3 failed to load from ./audio/wedding-song.mp3",music.error?.code);
     });
 
-    // Best-effort audible autoplay. Browsers may reject it until the guest interacts.
-    music.autoplay = true;
-    const autoPlayAttempt = music.play();
-    if (autoPlayAttempt && typeof autoPlayAttempt.catch === "function") {
-      autoPlayAttempt.catch(() => reflectMusicState(false));
-    }
+    // Best-effort page-load autoplay. Browsers may reject this until the first tap.
+    startWeddingMusic();
   }
 
-  // User gesture on the first invitation screen starts playback when autoplay is blocked.
+  // If browser autoplay is blocked, the guest's first invitation tap starts the music.
   openButton?.addEventListener("click",() => {
-    if (music?.paused && !musicManuallyStopped) startWeddingMusic();
+    if (!musicWantedOn) startWeddingMusic();
     closeIntro();
   });
   skipButton?.addEventListener("click",() => {
-    if (music?.paused && !musicManuallyStopped) startWeddingMusic();
+    if (!musicWantedOn) startWeddingMusic();
     closeIntro();
   });
-
-  // The hero's primary ENTER button also starts the music if it is still off.
   heroEnterButton?.addEventListener("click",() => {
-    if (music?.paused && !musicManuallyStopped) startWeddingMusic();
+    if (!musicWantedOn) startWeddingMusic();
   });
 
-  // One click toggles OFF; the next click toggles ON.
+  // A true toggle: when playing, one click pauses it; the next click plays it again.
   musicButton?.addEventListener("click",() => {
-    if (music && !music.paused) pauseWeddingMusic();
+    if (musicWantedOn) pauseWeddingMusic();
     else startWeddingMusic();
   });
 
