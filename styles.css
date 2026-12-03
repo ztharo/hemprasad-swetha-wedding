@@ -563,3 +563,8 @@ body{background:var(--night);color:var(--ink);overflow-x:hidden}
 
 
 
+
+.music-toggle.is-playing{background:linear-gradient(120deg,rgba(201,162,75,.30),rgba(236,212,154,.18));border-color:#ecd49a;box-shadow:0 0 14px rgba(201,162,75,.18),inset 0 1px 0 rgba(255,255,255,.12)}
+.music-toggle.is-playing span{color:#f4dfac}
+.music-toggle:not(.is-playing) span{color:#f1ddbd}
+.music-toggle span{min-width:56px;text-align:center;font-size:8px;letter-spacing:1.15px}
