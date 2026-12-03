@@ -11,10 +11,56 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  // Movie/flute audio is opened on the original YouTube page, never embedded as a floating player.
-  // No hidden YouTube player or background audio extraction is used.
-  openButton.addEventListener("click",closeIntro);
-  skipButton.addEventListener("click",closeIntro);
+  // Local MP3 background music. Playback begins only after the guest's tap,
+  // satisfying browser audio-autoplay rules without a YouTube video or floating player.
+  const music = document.getElementById("wedding-music");
+  const musicButton = document.getElementById("music-toggle");
+  function reflectMusicState(playing) {
+    if (!musicButton) return;
+    musicButton.setAttribute("aria-pressed",String(playing));
+    musicButton.setAttribute("aria-label",playing
+      ? "Pause Kalyana Then Nila flute music"
+      : "Play Kalyana Then Nila flute music");
+    const label = musicButton.querySelector("span");
+    if (label) label.textContent = playing ? "MUSIC ON" : "MUSIC";
+  }
+  async function startWeddingMusic() {
+    if (!music) return;
+    music.volume = 0.24;
+    try {
+      await music.play();
+      reflectMusicState(true);
+    } catch (error) {
+      reflectMusicState(false);
+      const label = musicButton?.querySelector("span");
+      if (label) label.textContent = "MUSIC ERROR";
+      console.error("Wedding music could not be played:",error);
+    }
+  }
+  function pauseWeddingMusic() {
+    if (!music) return;
+    music.pause();
+    reflectMusicState(false);
+  }
+  // The opening and skip buttons are real user gestures, so browsers can permit playback.
+  openButton.addEventListener("click",() => {
+    startWeddingMusic();
+    closeIntro();
+  });
+  skipButton.addEventListener("click",() => {
+    startWeddingMusic();
+    closeIntro();
+  });
+  musicButton?.addEventListener("click",() => {
+    if (music && !music.paused) pauseWeddingMusic();
+    else startWeddingMusic();
+  });
+  music?.addEventListener("ended",() => reflectMusicState(false));
+  music?.addEventListener("error",() => {
+    reflectMusicState(false);
+    const label = musicButton?.querySelector("span");
+    if (label) label.textContent = "MUSIC ERROR";
+  });
 
   const events = [
     {title:"Engagement",date:"13 DECEMBER 2026",time:"6:30 PM",start:"20261213T183000",description:"A joyful promise and the beginning of our celebrations."},
