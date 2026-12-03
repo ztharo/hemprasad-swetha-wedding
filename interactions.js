@@ -11,8 +11,38 @@
       document.body.classList.remove("intro-active");
     }, 850);
   }
-  openButton.addEventListener("click", closeIntro);
-  skipButton.addEventListener("click", closeIntro);
+  const music = document.getElementById("wedding-music");
+  const musicButton = document.getElementById("music-toggle");
+  function reflectMusicState(isPlaying) {
+    if (!musicButton) return;
+    musicButton.setAttribute("aria-pressed",String(isPlaying));
+    musicButton.setAttribute("aria-label",isPlaying ? "Pause veena music" : "Play soft veena music");
+    const label = musicButton.querySelector("span");
+    if (label) label.textContent = isPlaying ? "VEENA ON" : "VEENA";
+  }
+  async function startWeddingMusicFromGuestGesture() {
+    if (!music) return;
+    music.volume = 0.24;
+    music.muted = false;
+    try {
+      await music.play();
+      reflectMusicState(true);
+    } catch (error) {
+      music.muted = true;
+      reflectMusicState(false);
+      const label = musicButton?.querySelector("span");
+      if (label) label.textContent = "TAP FOR MUSIC";
+    }
+  }
+  // A guest's tap on the invitation is the browser-approved gesture that starts the default music.
+  openButton.addEventListener("click",() => {
+    startWeddingMusicFromGuestGesture();
+    closeIntro();
+  });
+  skipButton.addEventListener("click",() => {
+    startWeddingMusicFromGuestGesture();
+    closeIntro();
+  });
 
   const events = [
     {title:"Engagement",date:"13 DECEMBER 2026",time:"6:30 PM",start:"20261213T183000",description:"A joyful promise and the beginning of our celebrations."},
@@ -108,32 +138,26 @@
   }
 
   // Optional veena ambience: never autoplay. The guest must explicitly press the music control.
-  const music = document.getElementById("wedding-music");
-  const musicButton = document.getElementById("music-toggle");
   if (music && musicButton) {
-    music.volume = 0.22;
+    music.volume = 0.24;
     music.muted = true;
     music.pause();
-    musicButton.addEventListener("click", async () => {
-      if (music.paused) {
+    musicButton.addEventListener("click",async () => {
+      if (music.paused || music.muted) {
+        music.muted = false;
         try {
-          music.muted = false;
           await music.play();
-          musicButton.setAttribute("aria-pressed","true");
-          musicButton.setAttribute("aria-label","Pause veena music");
-          musicButton.querySelector("span").textContent = "VEENA ON";
+          reflectMusicState(true);
         } catch (error) {
           music.muted = true;
-          musicButton.setAttribute("aria-pressed","false");
-          musicButton.setAttribute("aria-label","Veena music unavailable");
-          musicButton.querySelector("span").textContent = "MUSIC UNAVAILABLE";
+          reflectMusicState(false);
+          const label = musicButton.querySelector("span");
+          if (label) label.textContent = "MUSIC UNAVAILABLE";
         }
       } else {
         music.pause();
         music.muted = true;
-        musicButton.setAttribute("aria-pressed","false");
-        musicButton.setAttribute("aria-label","Play soft veena music");
-        musicButton.querySelector("span").textContent = "VEENA";
+        reflectMusicState(false);
       }
     });
   }
