@@ -108,4 +108,66 @@
     },{threshold:0.12});
     revealItems.forEach(item => { item.classList.add("reveal"); observer.observe(item); });
   } else revealItems.forEach(item => item.classList.add("is-visible"));
+
+  // Cinematic cross-fading photo slideshow.
+  const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+  const slideDots = Array.from(document.querySelectorAll(".slide-dot"));
+  const slideCounter = document.getElementById("slide-counter");
+  const previousSlide = document.getElementById("slide-previous");
+  const nextSlide = document.getElementById("slide-next");
+  const slideToggle = document.getElementById("slide-toggle");
+  let currentSlide = 0;
+  let slideTimer = null;
+  let slideshowPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slideDuration = 6800;
+
+  function showSlide(index) {
+    if (!heroSlides.length) return;
+    currentSlide = (index + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((slide,i) => {
+      slide.classList.toggle("is-active", i === currentSlide);
+      slide.setAttribute("aria-hidden", i === currentSlide ? "false" : "true");
+    });
+    slideDots.forEach((dot,i) => {
+      const active = i === currentSlide;
+      dot.classList.toggle("is-active",active);
+      if (active) dot.setAttribute("aria-current","true");
+      else dot.removeAttribute("aria-current");
+    });
+    if (slideCounter) slideCounter.textContent = String(currentSlide + 1).padStart(2,"0") + " / " + String(heroSlides.length).padStart(2,"0");
+  }
+  function stopSlideshowTimer() {
+    if (slideTimer) window.clearInterval(slideTimer);
+    slideTimer = null;
+  }
+  function startSlideshowTimer() {
+    stopSlideshowTimer();
+    if (slideshowPaused || document.hidden || heroSlides.length < 2) return;
+    slideTimer = window.setInterval(() => showSlide(currentSlide + 1),slideDuration);
+  }
+  function setSlideshowPaused(paused) {
+    slideshowPaused = paused;
+    if (slideToggle) {
+      slideToggle.textContent = paused ? "▶" : "Ⅱ";
+      slideToggle.setAttribute("aria-label",paused ? "Play slideshow" : "Pause slideshow");
+    }
+    if (paused) stopSlideshowTimer();
+    else startSlideshowTimer();
+  }
+  if (heroSlides.length) {
+    showSlide(0);
+    previousSlide?.addEventListener("click",() => { showSlide(currentSlide - 1); startSlideshowTimer(); });
+    nextSlide?.addEventListener("click",() => { showSlide(currentSlide + 1); startSlideshowTimer(); });
+    slideDots.forEach(dot => dot.addEventListener("click",() => {
+      showSlide(Number(dot.dataset.goSlide));
+      startSlideshowTimer();
+    }));
+    slideToggle?.addEventListener("click",() => setSlideshowPaused(!slideshowPaused));
+    document.addEventListener("visibilitychange",() => {
+      if (document.hidden) stopSlideshowTimer();
+      else startSlideshowTimer();
+    });
+    startSlideshowTimer();
+  }
+
 })();
