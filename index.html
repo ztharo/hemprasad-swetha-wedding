@@ -51,6 +51,12 @@
 
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-slideshow" id="hero-slideshow" aria-label="Hemprasad and Swetha photo slideshow">
+          <div class="hero-slide is-active" data-slide="0" style="background-image:url('couple-temple.webp')" role="img" aria-label="Hemprasad and Swetha at a traditional carved wooden temple doorway"></div>
+          <div class="hero-slide" data-slide="1" style="background-image:url('couple-beach.webp')" role="img" aria-label="Hemprasad and Swetha by the ocean"></div>
+          <div class="hero-slide" data-slide="2" style="background-image:url('couple-lantern.webp')" role="img" aria-label="Hemprasad and Swetha together beneath warm decorative lights"></div>
+          <div class="hero-slide" data-slide="3" style="background-image:url('couple-flowers.webp')" role="img" aria-label="Hemprasad and Swetha beneath wedding flowers"></div>
+        </div>
         <div class="hero-sky-glow"></div>
         <div class="hero-stars" aria-hidden="true"></div>
         <div class="lantern lantern-one" aria-hidden="true"><i></i></div>
@@ -103,6 +109,18 @@
             <g fill="#c99d68"><circle cx="116" cy="558" r="7"/><circle cx="404" cy="558" r="7"/><circle cx="150" cy="606" r="6"/><circle cx="370" cy="606" r="6"/></g>
             <path d="M0 650 H520" stroke="#d2a36f" stroke-width="5"/>
           </svg>
+        </div>
+        <div class="hero-slide-controls" aria-label="Photo slideshow controls">
+          <button class="slide-arrow" id="slide-previous" type="button" aria-label="Previous photo">‹</button>
+          <div class="slide-dots">
+            <button class="slide-dot is-active" type="button" data-go-slide="0" aria-label="Show photo 1" aria-current="true"></button>
+            <button class="slide-dot" type="button" data-go-slide="1" aria-label="Show photo 2"></button>
+            <button class="slide-dot" type="button" data-go-slide="2" aria-label="Show photo 3"></button>
+            <button class="slide-dot" type="button" data-go-slide="3" aria-label="Show photo 4"></button>
+          </div>
+          <span class="slide-counter" id="slide-counter">01 / 04</span>
+          <button class="slide-play" id="slide-toggle" type="button" aria-label="Pause slideshow">Ⅱ</button>
+          <button class="slide-arrow" id="slide-next" type="button" aria-label="Next photo">›</button>
         </div>
         <div class="hero-foot"><span>THIRUVANTHIPURAM · TAMIL NADU</span><span class="scroll-cue"><i></i> SCROLL TO BEGIN</span></div>
       </section>
@@ -218,17 +236,17 @@
 
       <section class="gallery-section section-dark" id="gallery">
         <div class="section-heading light-heading">
-          <p class="eyebrow">A GLIMPSE OF THE CELEBRATION</p>
-          <h2>Tradition in<br /><em>every detail.</em></h2>
-          <p>Explore a few scenes inspired by the Tamil temple journey in our invitation design.</p>
+          <p class="eyebrow">A FEW MOMENTS, A LIFETIME OF MEMORIES</p>
+          <h2>Our story,<br /><em>in photographs.</em></h2>
+          <p>Four little glimpses of the moments we are grateful to share with you.</p>
         </div>
-        <div class="gallery-grid">
-          <button class="gallery-item gallery-wide" data-full="threshold-clean.webp" aria-label="View kolam scene"><img src="threshold-clean.webp" alt="Traditional white kolam at a temple threshold" loading="lazy"/><span>THE KOLAM</span></button>
-          <button class="gallery-item" data-full="pillar-hall-clean.webp" aria-label="View pillared hall scene"><img src="pillar-hall-clean.webp" alt="Stone pillars inside a traditional mandapam hall" loading="lazy"/><span>THE MANDAPAM</span></button>
-          <button class="gallery-item" data-full="palm-leaf-clean.webp" aria-label="View palm-leaf invitation scene"><img src="palm-leaf-clean.webp" alt="Traditional palm-leaf invitation presented on a wooden stand" loading="lazy"/><span>THE INVITATION</span></button>
-          <button class="gallery-item gallery-wide" data-full="feast-clean.webp" aria-label="View feast scene"><img src="feast-clean.webp" alt="Traditional South Indian feast served on a banana leaf" loading="lazy"/><span>THE FEAST</span></button>
+        <div class="gallery-grid couple-gallery-grid">
+          <button class="gallery-item gallery-wide" data-full="couple-temple.webp" aria-label="View temple doorway photograph"><img src="couple-temple.webp" alt="Hemprasad and Swetha standing together at an intricately carved wooden temple doorway" loading="lazy"/><span>ROOTED IN TRADITION</span></button>
+          <button class="gallery-item" data-full="couple-beach.webp" aria-label="View seaside photograph"><img src="couple-beach.webp" alt="Hemprasad and Swetha sharing a moment beside the sea" loading="lazy"/><span>BY THE SEA</span></button>
+          <button class="gallery-item" data-full="couple-lantern.webp" aria-label="View warm lights photograph"><img src="couple-lantern.webp" alt="Hemprasad and Swetha together beneath warm decorative lights" loading="lazy"/><span>IN THE GLOW</span></button>
+          <button class="gallery-item gallery-wide" data-full="couple-flowers.webp" aria-label="View flower canopy photograph"><img src="couple-flowers.webp" alt="Hemprasad and Swetha beneath hanging wedding flowers" loading="lazy"/><span>FLOWERS & FOREVER</span></button>
         </div>
-        <p class="gallery-disclaimer">These are visual scenes from the supplied design showcase, not personal photographs of the couple.</p>
+        <p class="gallery-disclaimer">A personal collection of moments shared by Hemprasad and Swetha.</p>
       </section>
 
       <section class="rsvp-section" id="rsvp">
