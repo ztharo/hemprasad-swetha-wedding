@@ -109,8 +109,7 @@
     }, { once: true });
   }
 
-  // GSAP / ScrollTrigger chapter motion. Native scroll and the IntersectionObserver fallback
-  // keep the site functional if the CDN is unavailable.
+  // GSAP scroll motion for the hero curtains, chapter indicator and closing lamps.
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const chapterLinks = Array.from(document.querySelectorAll(".chapter-dot"));
   const chapterIds = ["home","invitation","celebrations","venue","gallery","rsvp"];
@@ -147,55 +146,6 @@
       scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1.2}
     });
 
-    // Section chapter content rises gently in a readable sequence.
-    const revealSelectors = [
-      ".invitation .eyebrow, .invitation h2, .invitation .kolam-divider, .invitation-copy, .couple-lockup, .tamil-blessing, .invitation-date, .invitation .text-link",
-      ".journey-copy > *",
-      ".section-heading .eyebrow, .section-heading h2, .section-heading .kolam-divider, .section-heading > p:last-child",
-      ".countdown-content > *",
-      ".family-copy > *",
-      ".venue-copy > *",
-      ".rsvp-panel > *",
-      ".blessing-copy > *"
-    ];
-    revealSelectors.forEach(selector => {
-      gsap.utils.toArray(selector).forEach((element,index) => {
-        gsap.fromTo(element,{autoAlpha:0,y:24},{
-          autoAlpha:1,y:0,duration:.95,delay:(index%5)*.06,ease:"power2.out",
-          scrollTrigger:{trigger:element,start:"top 86%",once:true}
-        });
-      });
-    });
-
-    // Event cards enter in order; the Muhurtham card retains its antique-gold focus.
-    gsap.fromTo(".event-card",
-      {autoAlpha:0,y:28},
-      {autoAlpha:1,y:0,duration:1,ease:"power2.out",stagger:.17,
-        scrollTrigger:{trigger:".event-grid",start:"top 78%",once:true}}
-    );
-
-    // Kolam dividers draw themselves as their chapter enters view.
-    gsap.utils.toArray(".kolam-divider").forEach(divider => {
-      ScrollTrigger.create({
-        trigger:divider,start:"top 82%",once:true,
-        onEnter:()=>divider.classList.add("is-drawn")
-      });
-    });
-
-    // Gallery photographs are revealed through their arched frames.
-    gsap.fromTo(".couple-gallery-grid .gallery-item",
-      {autoAlpha:0,clipPath:"inset(82% 0 0 0 round 50% 50% 8px 8px)",scale:1.035},
-      {autoAlpha:1,clipPath:"inset(0% 0 0 0 round 48% 48% 8px 8px)",scale:1,
-        duration:1.15,ease:"power2.out",stagger:.13,
-        scrollTrigger:{trigger:".couple-gallery-grid",start:"top 78%",once:true}}
-    );
-
-    // Venue art drifts slightly slower than the copy.
-    gsap.to(".venue-visual img",{
-      yPercent:8,ease:"none",
-      scrollTrigger:{trigger:".venue-section",start:"top bottom",end:"bottom top",scrub:1}
-    });
-
     // Final brass lamps light in sequence as the closing blessing arrives.
     ScrollTrigger.create({
       trigger:".blessings-section",start:"top 72%",once:true,
@@ -214,21 +164,7 @@
     });
     ScrollTrigger.refresh();
   } else {
-    // Lightweight fade-up fallback; reduced-motion users receive content without parallax.
-    const fadeTargets = document.querySelectorAll(
-      ".invitation,.journey-copy,.section-heading,.event-card,.countdown-content,.family-copy,.venue-copy,.venue-visual,.gallery-item,.rsvp-panel,.blessing-copy"
-    );
-    if ("IntersectionObserver" in window && !prefersReducedMotion) {
-      const motionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            motionObserver.unobserve(entry.target);
-          }
-        });
-      },{threshold:.12});
-      fadeTargets.forEach(element => { element.classList.add("reveal"); motionObserver.observe(element); });
-    } else fadeTargets.forEach(element => element.classList.add("is-visible"));
+    // Preserve the closing lamp's dedicated scroll-triggered lighting effect.
     const lamps = document.querySelector(".final-lamp-row");
     if (lamps && "IntersectionObserver" in window) {
       const lampObserver = new IntersectionObserver(entries => {

@@ -54,10 +54,9 @@
 .event-modal-actions{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}.event-modal-actions .text-link{font-size:8px}
 .floating-share{position:fixed;z-index:90;right:24px;bottom:23px;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid rgba(221,186,137,.7);background:rgba(31,23,32,.94);color:#f2ddba;box-shadow:0 8px 28px rgba(0,0,0,.22);font-size:8px;font-weight:800;letter-spacing:1.4px;cursor:pointer;backdrop-filter:blur(10px);transition:transform .2s,background .2s}
 .floating-share:hover{transform:translateY(-3px);background:#49323b}.share-symbol{font-size:16px;color:#e1b981}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.3,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}
 @keyframes modalFade{from{opacity:0}to{opacity:1}}@keyframes modalRise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 @media(max-width:700px){.intro-card{padding:35px 22px 30px}.intro-card h1{font-size:59px}.intro-skip{bottom:37px}.intro-foot{font-size:6px;letter-spacing:1px}.floating-share{right:12px;bottom:12px;padding:10px 12px;font-size:7px}.event-modal-card{padding:43px 24px 30px}.event-modal-card h2{font-size:45px}.event-modal-actions{gap:14px;flex-direction:column}.event-modal-actions .button{width:100%}}
-@media(prefers-reduced-motion:reduce){.intro-stars,.intro-kolam{animation:none}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.intro-stars,.intro-kolam{animation:none}}
 
 
 /* LUXE PHOTO EDITION — translucent glass, warm gold and cinematic movement */
@@ -493,10 +492,6 @@ body{background:var(--night);color:var(--ink);overflow-x:hidden}
 .final-lamp-row i:nth-child(4):before{transition-delay:.36s}.final-lamp-row i:nth-child(5):before{transition-delay:.48s}
 .final-lamp-row i:nth-child(6):before{transition-delay:.6s}.final-lamp-row i:nth-child(7):before{transition-delay:.72s}
 
-/* Scroll transition states and calm reveal motion. */
-.gsap-reveal{will-change:transform,opacity}
-.gallery-item.gsap-gallery-reveal{clip-path:inset(100% 0 0 0 round 50% 50% 8px 8px)}
-.gallery-item.gsap-gallery-reveal.is-visible{clip-path:inset(0 0 0 0 round 48% 48% 8px 8px)}
 .blessing-copy{position:relative}
 .venue-visual img{will-change:transform}
 .hero-background img{will-change:transform}
@@ -544,7 +539,6 @@ body{background:var(--night);color:var(--ink);overflow-x:hidden}
   .hero-background img,.venue-visual img{transform:none!important}
   .temple-curtains{display:none}
   .invitation-intro,.intro-card,.intro-doors span{transition:none!important}
-  .gallery-item.gsap-gallery-reveal{clip-path:none}
   .final-lamp-row i:before{opacity:1;transform:translateX(-50%) scaleY(1)}
 }
 
