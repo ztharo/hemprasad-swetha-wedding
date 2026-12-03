@@ -90,11 +90,14 @@
 
   // If browser autoplay is blocked, the guest's first invitation tap starts the music.
   openButton?.addEventListener("click",() => {
-    if (!musicWantedOn) startWeddingMusic();
+    // Always retry here: this click is a real user gesture, so browsers that
+    // blocked page-load autoplay can allow playback now.
+    startWeddingMusic();
     closeIntro();
   });
   skipButton?.addEventListener("click",() => {
-    if (!musicWantedOn) startWeddingMusic();
+    // Skipping the intro is also an explicit guest gesture.
+    startWeddingMusic();
     closeIntro();
   });
   heroEnterButton?.addEventListener("click",() => {
@@ -198,31 +201,6 @@
       heroPicture.querySelectorAll("source").forEach(source => source.removeAttribute("srcset"));
       if (!heroImage.src.endsWith("/pillar-hall-clean.webp")) heroImage.src = "pillar-hall-clean.webp";
     }, { once: true });
-  }
-
-  // Optional veena ambience: never autoplay. The guest must explicitly press the music control.
-  if (music && musicButton) {
-    music.volume = 0.24;
-    music.muted = true;
-    music.pause();
-    musicButton.addEventListener("click",async () => {
-      if (music.paused || music.muted) {
-        music.muted = false;
-        try {
-          await music.play();
-          reflectMusicState(true);
-        } catch (error) {
-          music.muted = true;
-          reflectMusicState(false);
-          const label = musicButton.querySelector("span");
-          if (label) label.textContent = "MUSIC UNAVAILABLE";
-        }
-      } else {
-        music.pause();
-        music.muted = true;
-        reflectMusicState(false);
-      }
-    });
   }
 
   // GSAP / ScrollTrigger chapter motion. Native scroll and the IntersectionObserver fallback
