@@ -598,3 +598,6 @@ body{background:var(--night);color:var(--ink);overflow-x:hidden}
   .youtube-music-dock{right:12px;bottom:12px;width:310px;max-width:calc(100vw - 24px)}
 }
 @media(prefers-reduced-motion:reduce){.youtube-music-dock{animation:none}}
+
+.youtube-track-link{display:inline-block;margin:7px 2px 0;color:#e8c77f;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.youtube-track-link:hover{text-decoration:underline}
