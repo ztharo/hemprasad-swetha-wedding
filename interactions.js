@@ -38,12 +38,13 @@
     musicWantedOn = true;
     const requestId = ++musicRequestId;
     music.volume = 0.24;
+    music.muted = false;
 
     try {
       await music.play();
-      // A pause click may have happened while play() was pending.
+      // Ignore stale play requests without interrupting a newer "on" request.
       if (requestId !== musicRequestId || !musicWantedOn) {
-        music.pause();
+        if (!musicWantedOn) music.pause();
         return false;
       }
       reflectMusicState(true);
