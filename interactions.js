@@ -96,78 +96,181 @@
     }
   });
 
-  const revealItems = document.querySelectorAll(".invitation,.journey-copy,.event-card,.countdown-content,.family-copy,.venue-copy,.venue-visual,.gallery-item,.rsvp-panel,.blessing-copy");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+
+  // Resolve missing optional hero crops to the existing mandapam art in the repository root.
+  const heroPicture = document.getElementById("hero-background");
+  const heroImage = heroPicture?.querySelector("img");
+  if (heroImage) {
+    heroImage.addEventListener("error", () => {
+      heroPicture.querySelectorAll("source").forEach(source => source.removeAttribute("srcset"));
+      if (!heroImage.src.endsWith("/pillar-hall-clean.webp")) heroImage.src = "pillar-hall-clean.webp";
+    }, { once: true });
+  }
+
+  // Optional veena ambience: never autoplay. The guest must explicitly press the music control.
+  const music = document.getElementById("wedding-music");
+  const musicButton = document.getElementById("music-toggle");
+  if (music && musicButton) {
+    music.volume = 0.22;
+    music.muted = true;
+    music.pause();
+    musicButton.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          music.muted = false;
+          await music.play();
+          musicButton.setAttribute("aria-pressed","true");
+          musicButton.setAttribute("aria-label","Pause veena music");
+          musicButton.querySelector("span").textContent = "VEENA ON";
+        } catch (error) {
+          music.muted = true;
+          musicButton.setAttribute("aria-pressed","false");
+          musicButton.setAttribute("aria-label","Veena music unavailable");
+          musicButton.querySelector("span").textContent = "MUSIC UNAVAILABLE";
         }
+      } else {
+        music.pause();
+        music.muted = true;
+        musicButton.setAttribute("aria-pressed","false");
+        musicButton.setAttribute("aria-label","Play soft veena music");
+        musicButton.querySelector("span").textContent = "VEENA";
+      }
+    });
+  }
+
+  // GSAP / ScrollTrigger chapter motion. Native scroll and the IntersectionObserver fallback
+  // keep the site functional if the CDN is unavailable.
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const chapterLinks = Array.from(document.querySelectorAll(".chapter-dot"));
+  const chapterIds = ["home","invitation","celebrations","venue","gallery","rsvp"];
+  function setActiveChapter(id) {
+    chapterLinks.forEach(link => link.classList.toggle("is-active",link.dataset.chapter === id));
+  }
+
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add("gsap-enhanced");
+
+    // Welcome fades softly into the temple. Existing door panels make the intro feel ceremonial.
+    gsap.fromTo(".hero-content",
+      {autoAlpha:0,y:22},
+      {autoAlpha:1,y:0,duration:1.15,ease:"power2.out",delay:.12}
+    );
+
+    // Temple doors part as the guest moves from the opening into the invitation.
+    const curtainPanels = gsap.utils.toArray(".temple-curtains span");
+    if (curtainPanels.length === 2) {
+      gsap.to(curtainPanels[0],{
+        xPercent:-105,ease:"none",
+        scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}
       });
-    },{threshold:0.12});
-    revealItems.forEach(item => { item.classList.add("reveal"); observer.observe(item); });
-  } else revealItems.forEach(item => item.classList.add("is-visible"));
-
-  // Cinematic cross-fading photo slideshow.
-  const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
-  const slideDots = Array.from(document.querySelectorAll(".slide-dot"));
-  const slideCounter = document.getElementById("slide-counter");
-  const previousSlide = document.getElementById("slide-previous");
-  const nextSlide = document.getElementById("slide-next");
-  const slideToggle = document.getElementById("slide-toggle");
-  let currentSlide = 0;
-  let slideTimer = null;
-  let slideshowPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const slideDuration = 6800;
-
-  function showSlide(index) {
-    if (!heroSlides.length) return;
-    currentSlide = (index + heroSlides.length) % heroSlides.length;
-    heroSlides.forEach((slide,i) => {
-      slide.classList.toggle("is-active", i === currentSlide);
-      slide.setAttribute("aria-hidden", i === currentSlide ? "false" : "true");
-    });
-    slideDots.forEach((dot,i) => {
-      const active = i === currentSlide;
-      dot.classList.toggle("is-active",active);
-      if (active) dot.setAttribute("aria-current","true");
-      else dot.removeAttribute("aria-current");
-    });
-    if (slideCounter) slideCounter.textContent = String(currentSlide + 1).padStart(2,"0") + " / " + String(heroSlides.length).padStart(2,"0");
-  }
-  function stopSlideshowTimer() {
-    if (slideTimer) window.clearInterval(slideTimer);
-    slideTimer = null;
-  }
-  function startSlideshowTimer() {
-    stopSlideshowTimer();
-    if (slideshowPaused || document.hidden || heroSlides.length < 2) return;
-    slideTimer = window.setInterval(() => showSlide(currentSlide + 1),slideDuration);
-  }
-  function setSlideshowPaused(paused) {
-    slideshowPaused = paused;
-    if (slideToggle) {
-      slideToggle.textContent = paused ? "▶" : "Ⅱ";
-      slideToggle.setAttribute("aria-label",paused ? "Play slideshow" : "Pause slideshow");
+      gsap.to(curtainPanels[1],{
+        xPercent:105,ease:"none",
+        scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}
+      });
     }
-    if (paused) stopSlideshowTimer();
-    else startSlideshowTimer();
-  }
-  if (heroSlides.length) {
-    showSlide(0);
-    previousSlide?.addEventListener("click",() => { showSlide(currentSlide - 1); startSlideshowTimer(); });
-    nextSlide?.addEventListener("click",() => { showSlide(currentSlide + 1); startSlideshowTimer(); });
-    slideDots.forEach(dot => dot.addEventListener("click",() => {
-      showSlide(Number(dot.dataset.goSlide));
-      startSlideshowTimer();
-    }));
-    slideToggle?.addEventListener("click",() => setSlideshowPaused(!slideshowPaused));
-    document.addEventListener("visibilitychange",() => {
-      if (document.hidden) stopSlideshowTimer();
-      else startSlideshowTimer();
+
+    // Slow background parallax, disabled for reduced-motion visitors.
+    gsap.to(".hero-background img",{
+      yPercent:13,ease:"none",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1.2}
     });
-    startSlideshowTimer();
+
+    // Section chapter content rises gently in a readable sequence.
+    const revealSelectors = [
+      ".invitation .eyebrow, .invitation h2, .invitation .kolam-divider, .invitation-copy, .couple-lockup, .tamil-blessing, .invitation-date, .invitation .text-link",
+      ".journey-copy > *",
+      ".section-heading .eyebrow, .section-heading h2, .section-heading .kolam-divider, .section-heading > p:last-child",
+      ".countdown-content > *",
+      ".family-copy > *",
+      ".venue-copy > *",
+      ".rsvp-panel > *",
+      ".blessing-copy > *"
+    ];
+    revealSelectors.forEach(selector => {
+      gsap.utils.toArray(selector).forEach((element,index) => {
+        gsap.fromTo(element,{autoAlpha:0,y:24},{
+          autoAlpha:1,y:0,duration:.95,delay:(index%5)*.06,ease:"power2.out",
+          scrollTrigger:{trigger:element,start:"top 86%",once:true}
+        });
+      });
+    });
+
+    // Event cards enter in order; the Muhurtham card retains its antique-gold focus.
+    gsap.fromTo(".event-card",
+      {autoAlpha:0,y:28},
+      {autoAlpha:1,y:0,duration:1,ease:"power2.out",stagger:.17,
+        scrollTrigger:{trigger:".event-grid",start:"top 78%",once:true}}
+    );
+
+    // Kolam dividers draw themselves as their chapter enters view.
+    gsap.utils.toArray(".kolam-divider").forEach(divider => {
+      ScrollTrigger.create({
+        trigger:divider,start:"top 82%",once:true,
+        onEnter:()=>divider.classList.add("is-drawn")
+      });
+    });
+
+    // Gallery photographs are revealed through their arched frames.
+    gsap.fromTo(".couple-gallery-grid .gallery-item",
+      {autoAlpha:0,clipPath:"inset(82% 0 0 0 round 50% 50% 8px 8px)",scale:1.035},
+      {autoAlpha:1,clipPath:"inset(0% 0 0 0 round 48% 48% 8px 8px)",scale:1,
+        duration:1.15,ease:"power2.out",stagger:.13,
+        scrollTrigger:{trigger:".couple-gallery-grid",start:"top 78%",once:true}}
+    );
+
+    // Venue art drifts slightly slower than the copy.
+    gsap.to(".venue-visual img",{
+      yPercent:8,ease:"none",
+      scrollTrigger:{trigger:".venue-section",start:"top bottom",end:"bottom top",scrub:1}
+    });
+
+    // Final brass lamps light in sequence as the closing blessing arrives.
+    ScrollTrigger.create({
+      trigger:".blessings-section",start:"top 72%",once:true,
+      onEnter:()=>document.querySelector(".final-lamp-row")?.classList.add("is-lit")
+    });
+
+    // Chapter indicator tracks the current section.
+    chapterIds.forEach(id => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      ScrollTrigger.create({
+        trigger:section,start:"top 45%",end:"bottom 45%",
+        onEnter:()=>setActiveChapter(id),
+        onEnterBack:()=>setActiveChapter(id)
+      });
+    });
+    ScrollTrigger.refresh();
+  } else {
+    // Lightweight fade-up fallback; reduced-motion users receive content without parallax.
+    const fadeTargets = document.querySelectorAll(
+      ".invitation,.journey-copy,.section-heading,.event-card,.countdown-content,.family-copy,.venue-copy,.venue-visual,.gallery-item,.rsvp-panel,.blessing-copy"
+    );
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const motionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            motionObserver.unobserve(entry.target);
+          }
+        });
+      },{threshold:.12});
+      fadeTargets.forEach(element => { element.classList.add("reveal"); motionObserver.observe(element); });
+    } else fadeTargets.forEach(element => element.classList.add("is-visible"));
+    const lamps = document.querySelector(".final-lamp-row");
+    if (lamps && "IntersectionObserver" in window) {
+      const lampObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          lamps.classList.add("is-lit");
+          lampObserver.disconnect();
+        }
+      },{threshold:.4});
+      lampObserver.observe(lamps);
+    }
   }
+
+  // Keep manual chapter navigation and the active state keyboard-accessible.
+  chapterLinks.forEach(link => link.addEventListener("click",() => setActiveChapter(link.dataset.chapter)));
 
 })();
