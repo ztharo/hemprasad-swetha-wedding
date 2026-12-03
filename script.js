@@ -1,4 +1,7 @@
 (() => {
+  // Enter the family's WhatsApp number with country code and no +, spaces or dashes.
+  // Example format: 91XXXXXXXXXX. Leave blank to retain the existing WhatsApp chooser.
+  const RSVP_WHATSAPP_NUMBER = "";
   const header = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
@@ -147,7 +150,11 @@
     try {
       const message = getRsvpMessage();
       status.textContent = 'Opening WhatsApp. Choose the family contact and send your reply.';
-      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      const whatsappNumber = RSVP_WHATSAPP_NUMBER.replace(/\\D/g, '');
+      const whatsappUrl = whatsappNumber
+        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     } catch (error) { status.textContent = error.message; }
   });
   document.getElementById('copy-rsvp').addEventListener('click', async () => {
