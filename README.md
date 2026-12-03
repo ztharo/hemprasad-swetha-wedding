@@ -34,13 +34,14 @@ Create an `assets` folder at the repository root and add these three WebP files:
 
 The site contains a fallback to the existing `pillar-hall-clean.webp` if a hero crop has not yet been uploaded. The background files are optimized crops of the neutral, no-people mandapam artwork already supplied with the original design materials; the maroon overlay, garland/toran, petals and lamp glow are layered in CSS. The four couple photographs remain in the repository root and are used in the personal gallery.
 
-## Optional background music
+## Background music — selected YouTube Short
 
-The veena instrumental “Pranatarthi Haram” by Veena Raja Rao and Veena Gopala Rao starts automatically at low volume when the guest taps “Open the Invitation” (or “Skip Intro”). This first tap is required because browsers block most audible autoplay before user interaction. The header music control lets the guest pause or resume it. The track is streamed, not included in the page download. Free Music Archive lists the recording as Public Domain; the Wikimedia Commons copy is marked CC0.
-
-- Track page: https://freemusicarchive.org/index.php/music/Veena_Raja_Rao_and_Veena_Gopala_Rao/PraNatArthi_haram/Pranatarthi_Haram/
-- Commons file and CC0 record: https://commons.wikimedia.org/wiki/File:Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg
-
+The selected audio is the YouTube Short “Kalyana Then Nila Flute Ringtone ✨ | Peaceful Melody …” by @Sleeep_Studio, provided by the couple:
+- Original: https://youtube.com/shorts/YbJPEln-FtA
+- The site uses the official YouTube embedded player in Privacy Enhanced Mode (youtube-nocookie.com). It does not download, extract, or host the copyrighted audio/video on GitHub.
+- The player is created when the guest taps Open the Invitation (or Skip Intro) and requests autoplay at that moment. Browser settings or the YouTube video's embedding settings may still block autoplay or embedding; guests can press Play in the visible YouTube controls or open the original Short.
+- The header MUSIC control pauses/resumes the track. Closing the mini-player stops playback.
+- The actual license/rights for the Short's audio are controlled by its uploader and YouTube; embedding it is not a transfer of music rights.
 ## Configure the family WhatsApp number
 
 Open `script.js` and find:
