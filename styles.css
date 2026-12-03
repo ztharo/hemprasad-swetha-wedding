@@ -440,9 +440,6 @@ body{background:var(--night);color:var(--ink);overflow-x:hidden}
 .kolam-divider{width:min(220px,60vw);height:34px;margin:14px auto 22px;color:#c9a24b}
 .kolam-divider svg{width:100%;height:100%;overflow:visible}
 .kolam-divider path{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.kolam-divider .divider-line{stroke-dasharray:90;stroke-dashoffset:90}
-.kolam-divider .divider-lotus{stroke-dasharray:165;stroke-dashoffset:165}
-.kolam-divider.is-drawn .divider-line,.kolam-divider.is-drawn .divider-lotus{stroke-dashoffset:0;transition:stroke-dashoffset 1.35s cubic-bezier(.22,.61,.36,1)}
 
 /* Arched portrait gallery frames. */
 .couple-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px;max-width:1180px}
